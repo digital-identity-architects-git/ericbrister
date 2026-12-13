@@ -29,7 +29,8 @@ jobs:
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           # --- Required: stored as GitHub Actions secrets ---
-          server: ${{ secrets.FTP_SERVER }}       # e.g. ftp.yourdomain.com
+          server: ${{ secrets.FTP_HOST || secrets.FTP_SERVER }}   # e.g. ftp.yourdomain.com
+          port: ${{ secrets.FTP_PORT || 21 }}                      # FTP port (21 unless your host says otherwise)
           username: ${{ secrets.FTP_USERNAME }}    # your FTP login / user
           password: ${{ secrets.FTP_PASSWORD }}    # your FTP password
 

@@ -23,11 +23,12 @@ from **GitHub Actions secrets**. In your repo, go to:
 
 **Settings → Secrets and variables → Actions → *Secrets* tab → New repository secret**
 
-Create these **three secrets** (names must match exactly):
+Create these secrets (names must match exactly):
 
 | Secret name    | What to put in it                          | Example              |
 | -------------- | ------------------------------------------ | -------------------- |
-| `FTP_SERVER`   | Your FTP host / server address             | `ftp.yourdomain.com` |
+| `FTP_HOST`     | Your FTP host / server address (`FTP_SERVER` also works) | `ftp.yourdomain.com` |
+| `FTP_PORT`     | Optional FTP port; defaults to 21          | `21`                 |
 | `FTP_USERNAME` | Your FTP account username / login          | `eric@yourdomain.com`|
 | `FTP_PASSWORD` | Your FTP account password                  | `••••••••`           |
 
@@ -55,7 +56,7 @@ hosts you'll want `/public_html/`.
 
 > **First-time setup:** a deploy only runs *after* a push lands on the default
 > branch (or you run it manually). If the site has never appeared, confirm the
-> three `FTP_*` secrets are set (see above) and that your domain points to that
+> `FTP_*` secrets are set (see above) and that your domain points to that
 > FTP host — then merge a change or use *Run workflow* to publish.
 
 Only the contents of `public/` are uploaded, so the workflow file and README
