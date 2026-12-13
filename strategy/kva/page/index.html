@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kVA transformer topical map</title>
+<meta name="claude:search" content="A 500-page revenue-weighted content strategy for a transformer quote website, built with semantic SEO topical mapping. Shows the topical graph of hubs for sizes, types, voltages, applications and brands, the revenue scoring formula, publishing waves, an outline for each page type, and a searchable, filterable list of every planned page title. Resembles an SEO content plan, topical map or editorial calendar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e4eaeb);--mute:light-dark(#5b6168,#93a1a5);
+--teal:light-dark(#0b5d63,#5fb8bf);--tint:light-dark(#e6f0f0,#13262a);--rule:light-dark(#d9dcdf,#25343a);--soft:light-dark(#f4f5f6,#111c1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px)}
+h2{font-size:clamp(26px,3vw,36px)}
+h3{font-size:21px}
+p{margin:0}
+a{color:var(--teal)}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.rule{border-top:1px solid var(--rule)}
+.lede{font-size:18px;max-width:68ch;margin-top:16px}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+nav.scroll{display:flex;gap:22px;overflow-x:auto;padding-block:14px;border-bottom:1px solid var(--rule);font-size:15px;white-space:nowrap}
+nav.scroll a{color:var(--ink);text-decoration:none}
+nav.scroll a:hover{color:var(--teal)}
+
+/* first screen: graph + figures */
+.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:40px;margin-top:28px;align-items:start}
+@media(max-width:860px){.top{grid-template-columns:1fr}}
+#graph{width:100%;height:auto;display:block}
+#graph text{font:13px Inter,sans-serif;fill:var(--ink)}
+#graph .hub{cursor:pointer}
+#graph .hub:focus-visible circle{stroke:var(--ink);stroke-width:2}
+.figs{border-top:2px solid var(--ink)}
+.figs div{padding:14px 0;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.figs b{font:400 34px/1 "Libre Caslon Text",serif}
+.figs span{color:var(--mute);font-size:14px;text-align:right}
+.cap{font-size:14px;color:var(--mute);margin-top:10px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:28px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.steps div{border-top:2px solid var(--teal);padding-top:14px}
+.steps p{margin-top:8px;font-size:15.5px}
+
+/* formula */
+.formula{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:28px}
+@media(max-width:860px){.formula{grid-template-columns:1fr}}
+.eq{font:400 clamp(20px,2.4vw,28px)/1.3 "Libre Caslon Text",serif;padding:18px 0;border-block:1px solid var(--rule)}
+.bars{display:grid;gap:7px;margin-top:14px}
+.bar{display:grid;grid-template-columns:11em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14.5px}
+.bar i{display:block;height:12px;background:var(--teal)}
+.bar.dim i{background:var(--mute);opacity:.45}
+.bar em{font-style:normal;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+
+/* waves */
+.waves{display:grid;gap:18px;margin-top:24px}
+.wave{display:grid;grid-template-columns:9em minmax(0,1fr) 13em;gap:18px;align-items:center}
+@media(max-width:700px){.wave{grid-template-columns:1fr}}
+.wave .track{height:28px;background:var(--soft);position:relative}
+.wave .track i{position:absolute;inset:0 auto 0 0;background:var(--teal)}
+.wave .track span{position:absolute;left:10px;top:4px;font-size:13.5px;color:#fff;font-weight:600}
+.wave h3{font-size:19px}
+
+/* anatomy */
+.anat{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;margin-top:24px}
+@media(max-width:860px){.anat{grid-template-columns:1fr}}
+.outline{border-left:2px solid var(--teal);padding-left:18px;display:grid;gap:8px}
+.outline .h1{font:400 23px/1.2 "Libre Caslon Text",serif}
+.outline .ans{background:var(--tint);padding:10px 12px;font-size:15px}
+.outline .h2{font-size:15.5px}
+.outline .h2::before{content:"H2  ";color:var(--mute);font-size:12.5px;white-space:pre}
+.kv{display:grid;grid-template-columns:8em minmax(0,1fr);gap:6px 14px;font-size:15px;margin-top:14px}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0}
+.links a{display:block;overflow-wrap:anywhere;font-size:14.5px}
+
+/* explorer */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:end}
+.controls label{display:grid;gap:4px;font-size:13.5px;color:var(--mute)}
+input,select,button{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;min-height:44px;padding:8px 12px}
+input:focus-visible,select:focus-visible,button:focus-visible,tr:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+#q{width:min(320px,100%)}
+button{cursor:pointer;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.ghost{background:var(--bg);color:var(--ink);border-color:var(--rule)}
+.tablewrap{overflow-x:auto;margin-top:16px;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:13.5px;color:var(--mute)}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr.sel{background:var(--tint)}
+td.n{font-variant-numeric:tabular-nums;color:var(--mute)}
+.sc{display:flex;gap:8px;align-items:center;min-width:110px}
+.sc i{display:block;height:8px;background:var(--teal)}
+.pager{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+details{margin-top:18px;border-top:1px solid var(--rule);padding-top:14px}
+summary{cursor:pointer;font-weight:600}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border:1px solid var(--teal);color:var(--teal);border-radius:99px;margin-left:6px;vertical-align:2px}
+.flag{border-left:3px solid var(--teal);padding:4px 0 4px 14px;margin-top:14px}
+.steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.steps.three{grid-template-columns:1fr}}
+code{overflow-wrap:anywhere}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band" style="padding-bottom:0">
+ <div class="in">
+  <h1>Build the size and price pages first: 200 pages carry most of the revenue weight</h1>
+  <p class="lede">A 500-page topical map for kva-transformer-quotes.com. The site earns a referral fee when a buyer purchases through a quote, so each title is scored by the size of the deal it can lead to and how close its reader is to requesting a quote. Twelve pages are live. The other 488 publish in four waves: sizes, prices and types first, engineering and code last.</p>
+  <nav class="scroll" aria-label="Sections">
+   <a href="#how">How it works</a><a href="#score">Revenue score</a><a href="#waves">Waves</a><a href="#page">Page anatomy</a><a href="#titles">All 500 titles</a><a href="#site">Site notes</a><a href="#assume">Assumptions</a>
+  </nav>
+  <div class="top">
+   <div>
+    <svg id="graph" role="img" aria-label="Topical graph: kVA transformer quotes in the middle, twelve hubs around it sized by revenue weight, and every planned page as a dot around its hub"></svg>
+    <p class="cap">The central entity is in the middle. The 12 hubs are sized by total revenue score, and each dot is one page: teal for the core section, grey for the outer section. Select a hub to filter the title list.</p>
+   </div>
+   <div class="figs">
+    <div><b id="f-total">500</b><span>pages in the map</span></div>
+    <div><b id="f-live">12</b><span>already live, kept at their current URLs</span></div>
+    <div><b id="f-core">376 / 124</b><span>core / outer section</span></div>
+    <div><b id="f-w12">60%</b><span>of revenue weight in waves 1&ndash;2 (200 pages)</span></div>
+    <div><b id="f-size">147</b><span>pages under the Sizes hub, the site&rsquo;s strongest pattern</span></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="how">
+ <div class="in">
+  <h2>Four layers turn the quote network into a graph Google can read</h2>
+  <div class="steps">
+   <div><h3>Source context</h3><p>An independent quote network for 1&ndash;5,000 kVA transformers. It is paid a referral fee when a buyer purchases, plus retail commissions on small stock units. So every page has to lead to a quote request, or a retail link where the unit is small.</p></div>
+   <div><h3>Central entity &amp; hubs</h3><p>&ldquo;kVA transformer&rdquo; is the central entity. Twelve hubs split it by the attributes buyers search on: size, type, voltage, application, brand, condition, lead time and price, plus calculators, code, buying steps, comparisons and states.</p></div>
+   <div><h3>Attribute pages</h3><p>One page per entity&ndash;attribute pair, following the site&rsquo;s live URL pattern: <code>/sizes/500-kva-transformer/price/</code>. The core section covers what buyers quote; the outer section covers the engineering and code knowledge that earns topical authority.</p></div>
+   <div><h3>Bridges &amp; waves</h3><p>Every page links up to its parent (a size child to its size guide, a guide to its hub). Outer and question pages bridge to the price page of the size they mention, or to the quote form. Waves set the order: revenue first, coverage second.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band rule" id="score">
+ <div class="in">
+  <h2>The revenue score ranks every title from 0 to 100</h2>
+  <div class="formula">
+   <div>
+    <p class="eq">Score = 100 &times; (deal tier &divide; 5) &times; intent weight &times; path weight</p>
+    <p style="margin-top:14px">Deal tier is the typical unit price the page leads to, from 1 (a 15 kVA dry-type or buck-boost) to 5 (2,000 kVA and up, substation and solar step-up units). The referral fee follows the purchase price. Intent weight is how close the reader is to requesting a quote. Path weight is 1.0 when the page leads to the quote form, 0.8 when only a retail affiliate link fits, and 0.6 when neither does.</p>
+    <p class="note">Example: 1000 kVA Transformer Price = 100 &times; 4/5 &times; 1.0 &times; 1.0 = 80. A 30 kVA price page scores 100 &times; 1/5 &times; 1.0 &times; 0.8 = 16.</p>
+   </div>
+   <div>
+    <h3>Intent weight by page type</h3>
+    <div class="bars" id="intent"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band rule" id="waves">
+ <div class="in">
+  <h2>Waves 1 and 2 hold 200 pages and most of the revenue weight</h2>
+  <p class="lede">Wave 1 fills the gaps in the live structure first: the nine missing hubs, size guides and price pages for the ten most-bought sizes, and the four main type guides. Every later page then has a parent to link to. After that, pages are released strictly by score.</p>
+  <div class="waves" id="wavelist"></div>
+ </div>
+</section>
+
+<section class="band rule" id="page">
+ <div class="in">
+  <h2>Each title becomes copy that states its facts plainly</h2>
+  <p class="lede">Pick any row in the title list to see it here: where it sits in the graph, why it scored what it did, and the outline its copy follows. The live size guides already open with &ldquo;The short answer&rdquo;. Every new page keeps that pattern: entity, attribute and value in the first sentence, with a dated source.</p>
+  <div class="anat">
+   <div><div class="outline" id="outline"></div></div>
+   <div>
+    <h3 id="a-title"></h3>
+    <dl class="kv" id="a-kv"></dl>
+    <h3 style="margin-top:22px;font-size:18px">Score breakdown</h3>
+    <div class="bars" id="a-bars"></div>
+    <h3 style="margin-top:22px;font-size:18px">Internal links</h3>
+    <div class="links" id="a-links"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band rule" id="titles">
+ <div class="in">
+  <h2>All 500 titles, in publishing order</h2>
+  <p id="status" class="mute small" style="margin-top:10px">Loading the topical map&hellip;</p>
+  <div class="controls">
+   <label for="q">Search<input id="q" type="search" placeholder="e.g. pad-mount, 750, price"></label>
+   <label for="fs">Hub<select id="fs"><option value="">All hubs</option></select></label>
+   <label for="ft">Page type<select id="ft"><option value="">All types</option></select></label>
+   <label for="fw">Wave<select id="fw"><option value="">All waves</option><option value="0">Live now</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+   <label for="fo">Order<select id="fo"><option value="id">Publishing order</option><option value="score">Highest score</option><option value="title">Title A&ndash;Z</option></select></label>
+   <button id="copy" type="button" class="ghost">Copy as CSV</button>
+  </div>
+  <div class="tablewrap">
+   <table class="stack">
+    <thead><tr><th>#</th><th>Title</th><th>Page type</th><th>Hub</th><th>Score</th><th>Wave</th></tr></thead>
+    <tbody id="rows"></tbody>
+   </table>
+  </div>
+  <div class="pager"><button id="prev" type="button" class="ghost">Previous</button><span id="pinfo" class="mute small"></span><button id="next" type="button" class="ghost">Next</button></div>
+ </div>
+</section>
+
+<section class="band rule" id="site">
+ <div class="in">
+  <h2>What the live site already does right, and what to fix</h2>
+  <div class="steps three">
+   <div><h3>Keep</h3><p>The <code>/sizes/{kVA}-kva-transformer/{price|brands|types|faq}/</code> pattern is a clean entity&ndash;attribute structure. Every planned size page uses it. The dated prices, cited sources and &ldquo;short answer&rdquo; openings are what earn trust, so new pages copy them.</p></div>
+   <div><h3>Add</h3><p>Nine hubs don&rsquo;t exist yet: types, voltages, applications, brands, used &amp; surplus, calculators, buying guide, comparisons and states. The sizing calculator lives in a homepage section today. Give it its own page, so it can rank and every sizing page can link to it.</p></div>
+   <div><h3>Fix</h3><p>The redirect from <code>/500-kva-transformer.html</code> in <code>.htaccess</code> doesn&rsquo;t fire: the live URL returns a 200. The stub is noindexed with a canonical tag, so the harm is small, but check that mod_alias is on. <code>Default.html</code> is a noindexed placeholder that can be deleted. Add each new page to <code>llms.txt</code> and the sitemaps as it goes live.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band rule" id="assume">
+ <div class="in">
+  <h2>Check these assumptions against the site&rsquo;s own price data</h2>
+  <p class="lede">Deal tiers are price bands built from the site&rsquo;s December 2026 price pages and typical market ranges, not quotes. No search volumes are included: check each primary query in SEMrush or Search Console before writing, and drop titles with no demand and no linking role.</p>
+  <div class="tablewrap">
+   <table class="stack"><thead><tr><th>Deal tier</th><th>What falls in it</th><th>Typical unit price</th><th>Pages</th></tr></thead><tbody id="tiers"></tbody></table>
+  </div>
+  <p class="note">Brand pages name manufacturers only to identify products, matching the site&rsquo;s affiliate disclosure. State pages go live only with real utility service requirements for that state. Market and price pages carry a date and a source, as the live pages do.</p>
+ </div>
+</section>
+
+<footer class="band rule"><div class="in">Built from the live sitemap and site source, December 2026. Generated by strategy/kva/build_topical_map.py: change its inputs and rerun it to rebuild the map.</div></footer>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const INTENT = [["Hub",1],["Price & for sale",1],["Size guide",.9],["State",.9],["Type guide",.85],["Voltage guide",.85],["Brand",.85],["Lead time",.8],["Used & surplus",.8],["Application",.75],["Comparison",.7],["Sizing question",.65],["Calculator",.6],["Buyer guide",.6],["FAQ",.55],["Market update",.5],["Engineering & code",.35]];
+const CORE = new Set(["Hub","Price & for sale","Size guide","State","Type guide","Voltage guide","Brand","Lead time","Used & surplus","Application","Comparison"]);
+const HUBS = ["Sizes","Types","Voltages","Applications","Brands","New, used & surplus","Lead times & prices","Sizing & calculators","Electrical & code","Buying process","Comparisons","States"];
+const TIERS = [[1,"Three-phase up to 45 kVA, single-phase up to 50 kVA, buck-boost, control and isolation units","about $1k–$6k"],[2,"75–150 kVA three-phase, single-phase 75–167 kVA, K-rated and drive isolation","about $6k–$20k"],[3,"225–500 kVA three-phase, single-phase 250–500 kVA, step-up and general guides","about $15k–$50k"],[4,"750–1,500 kVA, pad-mount, liquid-filled and medium-voltage dry-type","about $40k–$150k"],[5,"2,000–5,000 kVA, substations, unit substations, solar and battery step-up","about $100k and up"]];
+const WAVES = [[0,"Live now","Pages already published"],[1,"Weeks 1–4","Missing hubs, top size guides and prices, main types"],[2,"Weeks 5–10","Remaining prices, lead times, applications, brands"],[3,"Weeks 11–18","Used & surplus, buyer guides, sizing questions"],[4,"Weeks 19–26","Engineering and code: the outer section"]];
+const PATHS = {quote:"Quote request", retail:"Retail affiliate link", none:"No direct path; bridges to a money page"};
+
+// Copy outline per page type: [answer-first pattern, H2s]. {T} = the entity named in the title.
+const OUT = {
+ "Hub":["{T}: every option in one place, with links to the full guide for each.",["How to choose","The options, each with a one-line answer","Prices and lead times at a glance","Get competing quotes"]],
+ "Size guide":["A {T} delivers [amps] at 480 V and [amps] at 208 V; it typically weighs [range] and costs [range] new (dated, sourced).",["Specs at a glance","Amps at every common voltage","Breaker, cable and grounding sizes","Dimensions and weight","Price and lead time","Compare with the next size up and down","Get competing quotes"]],
+ "Price & for sale":["{T} this month runs from [low, reconditioned] to [high, new built to order]; installed cost is usually [multiple] of the unit.",["The dated price matrix","What drives the price","Installed cost: freight, pad, crane, labor","New, in stock, reconditioned or surplus","Reading a quote: where the money hides","Request three prices"]],
+ "Type guide":["{T} are used for [job]; they cost [range] and ship in [lead time].",["When this type fits, and when it doesn't","Sizes and voltages available","Price by size","Lead times","Options you'll be asked about","Get competing quotes"]],
+ "Voltage guide":["A {T} is used when [service voltage] must feed [load voltage]; common sizes are [range].",["Where this configuration is used","Standard kVA sizes and amps","Connection and grounding","Price and lead time","Get competing quotes"]],
+ "Brand":["{T}: product lines, catalog number format, list prices and current lead times (dated).",["Product lines and size range","How to read the catalog number","Cross-reference to equivalent units","Price and lead time","Getting quotes on this brand or an equal"]],
+ "State":["{T}: which utility serves your site decides the transformer spec; here is what each requires.",["Utilities and their service requirements","Who owns the transformer","Lead times in this state","Freight and stock nearby","Get competing quotes"]],
+ "Lead time":["{T} run [range] for new units as of [date]; in-stock, surplus and reconditioned units ship in [range].",["Lead time by size and type","Why the wait varies","Ways to get a unit sooner","Plan your energize date","Find a unit in stock"]],
+ "Used & surplus":["{T}: reconditioned and surplus units cost [percent] of new and ship in [days], if they pass [tests].",["New, in stock, reconditioned or surplus","What to test before you buy","Warranty and DOE efficiency","Price ranges","Get quotes on available units"]],
+ "Application":["{T}: most projects need [size range] at [voltages]; here is how to size and buy one.",["Typical sizes and voltages","Type that fits this application","Sizing example","Price and lead time","Get competing quotes"]],
+ "Comparison":["Choose [option A] when [condition]; choose [option B] when [condition].",["How they differ","Side by side: price, size, lead time, footprint","When the first wins","When the second wins","Get quotes on both"]],
+ "Sizing question":["[Direct answer: the kVA size] for {T}, assuming [load and voltage].",["The short answer","Worked sizing example","What changes the answer","Use the calculator","Get quotes on that size"]],
+ "Calculator":["Enter [inputs] to get [output]; the formula is shown under the tool.",["The calculator","The formula, worked through","Common results","Next step: the size guide"]],
+ "Buyer guide":["[One-sentence answer to the decision].",["The short answer","Step by step","Questions to ask","Red flags","Next step"]],
+ "FAQ":["Answers to the questions buyers ask most about {T}.",["Sizing questions","Price and lead time questions","Installation and code questions","Get competing quotes"]],
+ "Market update":["{T}: [headline number] as of [date], source [named].",["What changed","Why","What it means for your project","How to plan around it"]],
+ "Engineering & code":["{T}: [one-sentence definition or rule], with the code section cited.",["What it means","Worked example","How it affects transformer choice","Related guides"]]
+};
+
+let DATA = [], view = [], page = 0, sel = null, hubFilter = "";
+const PER = 50;
+const waveLabel = w => w === 0 ? 'Live' : w;
+
+$('#intent').innerHTML = INTENT.map(([n,w]) => `<div class="bar${CORE.has(n)?'':' dim'}"><span>${esc(n)}</span><i style="width:${w*100}%"></i><em>${w.toFixed(2)}</em></div>`).join('') + '<p class="note">Teal: core section. Grey: outer section.</p>';
+
+function drawGraph(){
+ const svg = $('#graph'); const W = svg.clientWidth || 700; const H = Math.min(W, 640);
+ svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
+ const cx = W/2, cy = H/2; let sm = W < 560, R = Math.min(W,H)*(sm ? 0.25 : 0.27);
+ const tot = {}; DATA.forEach(r => tot[r.service] = (tot[r.service]||0) + r.score);
+ const max = Math.max(...Object.values(tot));
+ let s = '';
+ const hubs = HUBS.map((n,i) => { const a = -Math.PI/2 + i*2*Math.PI/HUBS.length; return {n, a, x: cx+R*Math.cos(a), y: cy+R*Math.sin(a), r: (sm ? 4 : 7) + (sm ? 10 : 17)*Math.sqrt((tot[n]||0)/max)}; });
+ hubs.forEach(h => { s += `<line x1="${cx}" y1="${cy}" x2="${h.x}" y2="${h.y}" stroke="var(--rule)" stroke-width="1.5"/>`; });
+ hubs.forEach(h => {
+  if (sm) return;
+  const pages = DATA.filter(r => r.service === h.n);
+  pages.forEach((p,j) => {
+   const ring = h.r + 9 + (j % 4) * 6, ang = h.a + (j/pages.length - .5) * 2.0;
+   s += `<circle cx="${(h.x + ring*Math.cos(ang)).toFixed(1)}" cy="${(h.y + ring*Math.sin(ang)).toFixed(1)}" r="${p.status==='Live'?3:1.8}" fill="${p.section==='Core'?'var(--teal)':'var(--mute)'}" opacity="${p.section==='Core'?.85:.5}"/>`;
+  });
+ });
+ hubs.forEach(h => {
+  const on = hubFilter === h.n;
+  const lx = cx + (R + h.r + (sm ? 10 : 46)) * Math.cos(h.a), ly = cy + (R + h.r + (sm ? 10 : 46)) * Math.sin(h.a);
+  const anchor = Math.abs(Math.cos(h.a)) < .3 ? 'middle' : Math.cos(h.a) > 0 ? 'start' : 'end';
+  const SHORT = {"Sizes":"Sizes","Types":"Types","Voltages":"Volts","Applications":"Uses","Brands":"Brands","New, used & surplus":"Used","Lead times & prices":"Lead time","Sizing & calculators":"Sizing","Electrical & code":"Code","Buying process":"Buying","Comparisons":"Compare","States":"States"};
+  const short = sm ? SHORT[h.n] : h.n;
+  s += `<g class="hub" tabindex="0" role="button" aria-label="Filter titles by ${esc(h.n)}" data-n="${esc(h.n)}"><circle cx="${h.x}" cy="${h.y}" r="${h.r}" fill="${on?'var(--ink)':'var(--teal)'}"/><text x="${lx}" y="${ly+4}" text-anchor="${anchor}" font-weight="${on?600:400}">${esc(short)}</text></g>`;
+ });
+ s += `<circle cx="${cx}" cy="${cy}" r="${sm ? 30 : Math.max(36,R*0.32)}" fill="var(--ink)"/><text x="${cx}" y="${cy-4}" text-anchor="middle" style="fill:var(--bg);font-size:13px">${sm ? 'kVA' : 'kVA transformer'}</text><text x="${cx}" y="${cy+13}" text-anchor="middle" style="fill:var(--bg);font-size:13px">${sm ? 'quotes' : 'quotes'}</text>`;
+ svg.innerHTML = s;
+}
+
+function figs(){
+ const tot = DATA.reduce((a,r)=>a+r.score,0);
+ const w12 = DATA.filter(r=>r.wave===1||r.wave===2).reduce((a,r)=>a+r.score,0);
+ $('#f-total').textContent = DATA.length;
+ $('#f-live').textContent = DATA.filter(r=>r.status==='Live').length;
+ $('#f-core').textContent = `${DATA.filter(r=>r.section==='Core').length} / ${DATA.filter(r=>r.section==='Outer').length}`;
+ $('#f-w12').textContent = Math.round(100*w12/tot) + '%';
+ $('#f-size').textContent = DATA.filter(r=>r.service==='Sizes').length;
+ $('#wavelist').innerHTML = WAVES.map(([w,when,what]) => {
+  const rows = DATA.filter(r=>r.wave===w), sc = rows.reduce((a,r)=>a+r.score,0), pct = Math.round(100*sc/tot);
+  return `<div class="wave"><div><h3>${w===0?'Live now':'Wave '+w}</h3><span class="mute small">${esc(when)}</span></div><div class="track" aria-label="${pct}% of revenue weight"><i style="width:${Math.max(pct*1.6,8)}%"></i><span>${pct}%</span></div><div class="small"><b>${rows.length} pages.</b> ${esc(what)}</div></div>`;
+ }).join('');
+ $('#tiers').innerHTML = TIERS.map(([t,what,price]) => `<tr><td>${t}</td><td>${esc(what)}</td><td>${esc(price)}</td><td>${DATA.filter(r=>r.ticket===t).length}</td></tr>`).join('');
+}
+
+const entity = r => r.title.split(':')[0].replace(/\?$/,'');
+const fill = (t, r) => t.replaceAll('{T}', entity(r));
+
+function anatomy(r){
+ sel = r;
+ const [ans, h2] = OUT[r.page_type] || OUT["Engineering & code"];
+ $('#outline').innerHTML = `<div class="h1">${esc(r.title)}${r.status==='Live'?'<span class="tag">Live</span>':''}</div><div class="ans">${esc(fill(ans,r))}</div>` + h2.map(h => `<div class="h2">${esc(fill(h,r))}</div>`).join('') + `<div class="note">URL ${esc(r.slug)} &middot; primary query &ldquo;${esc(r.primary_query)}&rdquo;</div>`;
+ $('#a-title').textContent = `Row ${r.id}: score ${r.score}`;
+ $('#a-kv').innerHTML = [["Hub", r.service],["Page type", r.page_type],["Section", r.section],["Attribute", r.attribute],["Intent", `${r.intent}, ${r.funnel.toLowerCase()} stage`],["Path", PATHS[r.path]],["Status", r.status === 'Live' ? 'Live now' : `Planned, wave ${r.wave}`],["Note", r.location || '—']].map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+ $('#a-bars').innerHTML = [["Deal tier", r.ticket/5, `${r.ticket}/5`],["Intent", r.intent_w, r.intent_w.toFixed(2)],["Path", r.geo_w, r.geo_w.toFixed(1)],["Score", r.score/100, r.score]].map(([n,w,l]) => `<div class="bar"><span>${esc(n)}</span><i style="width:${w*100}%"></i><em>${esc(l)}</em></div>`).join('');
+ const bySlug = Object.fromEntries(DATA.map(d=>[d.slug,d]));
+ const name = x => x === '/' ? 'Homepage' : x === '/#quote' ? 'The quote form' : (bySlug[x]?.title || x);
+ const links = String(r.links_to||'').split(' ').filter(Boolean).map((x,i)=>[i===0&&x===r.parent?'Up to':'Across to', name(x)]);
+ if (!links.length) links.push(['Up to','Homepage']);
+ $('#a-links').innerHTML = links.map(([k,t]) => `<a href="#titles" data-t="${esc(t)}"><span class="mute">${esc(k)}:</span> ${esc(t)}</a>`).join('') + `<p class="note">Every page also carries the quote form, and a breadcrumb back to its parent.</p>`;
+ document.querySelectorAll('#rows tr').forEach(tr => tr.classList.toggle('sel', +tr.dataset.id === r.id));
+}
+
+function apply(){
+ const q = $('#q').value.trim().toLowerCase(), fs = $('#fs').value, ft = $('#ft').value, fw = $('#fw').value, fo = $('#fo').value;
+ hubFilter = fs;
+ view = DATA.filter(r => (!fs || r.service===fs) && (!ft || r.page_type===ft) && (fw==='' || r.wave===+fw) && (!q || (r.title+' '+r.primary_query+' '+r.slug).toLowerCase().includes(q)));
+ if (fo==='score') view.sort((a,b)=>b.score-a.score || a.id-b.id); else if (fo==='title') view.sort((a,b)=>a.title.localeCompare(b.title)); else view.sort((a,b)=>a.id-b.id);
+ page = 0; render(); drawGraph();
+ try { localStorage.setItem('kva-tm-filters', JSON.stringify({q:$('#q').value,fs,ft,fw,fo})); } catch(e) {}
+}
+
+function render(){
+ const pages = Math.max(1, Math.ceil(view.length/PER)); page = Math.min(page, pages-1);
+ const slice = view.slice(page*PER, page*PER+PER);
+ $('#rows').innerHTML = slice.map(r => `<tr tabindex="0" data-id="${r.id}"${sel&&sel.id===r.id?' class="sel"':''}><td class="n">${r.id}</td><td>${esc(r.title)}</td><td>${esc(r.page_type)}</td><td>${esc(r.service)}</td><td><span class="sc"><i style="width:${r.score*0.7}px"></i>${r.score}</span></td><td>${waveLabel(r.wave)}</td></tr>`).join('') || '<tr><td colspan="6">No titles match. Clear a filter or the search.</td></tr>';
+ $('#pinfo').textContent = `${view.length ? page*PER+1 : 0}–${Math.min(view.length,(page+1)*PER)} of ${view.length} titles`;
+ $('#prev').disabled = page===0; $('#next').disabled = page>=pages-1;
+}
+
+$('#rows').addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (!tr) return; anatomy(DATA.find(r=>r.id===+tr.dataset.id)); $('#page').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); });
+$('#rows').addEventListener('keydown', e => { if (e.key==='Enter') e.target.click(); });
+$('#a-links').addEventListener('click', e => { const a = e.target.closest('a[data-t]'); if (!a) return; $('#q').value = a.dataset.t === 'Homepage' || a.dataset.t === 'The quote form' ? '' : a.dataset.t; $('#fs').value=''; $('#ft').value=''; $('#fw').value=''; apply(); });
+['#q','#fs','#ft','#fw','#fo'].forEach(id => $(id).addEventListener('input', apply));
+$('#prev').addEventListener('click', () => { page--; render(); });
+$('#next').addEventListener('click', () => { page++; render(); });
+$('#graph').addEventListener('click', e => { const g = e.target.closest('.hub'); if (!g) return; $('#fs').value = $('#fs').value===g.dataset.n ? '' : g.dataset.n; apply(); });
+$('#graph').addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); e.target.closest('.hub')?.dispatchEvent(new MouseEvent('click',{bubbles:true})); } });
+$('#copy').addEventListener('click', async () => {
+ const cols = ["id","title","slug","status","service","page_type","section","intent","funnel","attribute","primary_query","ticket","intent_w","geo_w","path","score","priority","wave","parent","links_to","location"];
+ const csv = [cols.join(',')].concat(view.map(r => cols.map(c => `"${String(r[c]??'').replaceAll('"','""')}"`).join(','))).join('\n');
+ try { await navigator.clipboard.writeText(csv); $('#copy').textContent = `Copied ${view.length} rows`; } catch(e) { $('#copy').textContent = 'Copy blocked by the browser'; }
+ setTimeout(() => $('#copy').textContent = 'Copy as CSV', 2500);
+});
+
+const graphObs = new ResizeObserver(() => { if (DATA.length) drawGraph(); }); graphObs.observe($('#graph'));
+
+(async () => {
+ try {
+  const res = await fetch('topical-map.json');
+  const reader = res.body.getReader(); let got = 0; const chunks = [];
+  for (;;) { const {done, value} = await reader.read(); if (done) break; chunks.push(value); got += value.length; $('#status').textContent = `Loading the topical map… ${Math.round(got/1024)} KB`; }
+  DATA = JSON.parse(await new Blob(chunks).text());
+ } catch (e) { $('#status').textContent = 'The title list could not load. Reload the page to try again.'; return; }
+ $('#status').textContent = 'Select a row to see its outline, score and links above.';
+ HUBS.forEach(s => $('#fs').insertAdjacentHTML('beforeend', `<option>${esc(s)}</option>`));
+ INTENT.map(i=>i[0]).forEach(t => $('#ft').insertAdjacentHTML('beforeend', `<option>${esc(t)}</option>`));
+ try { const f = JSON.parse(localStorage.getItem('kva-tm-filters')||'null'); if (f) { $('#q').value=f.q||''; $('#fs').value=f.fs||''; $('#ft').value=f.ft||''; $('#fw').value=f.fw??''; $('#fo').value=f.fo||'id'; } } catch(e) {}
+ figs(); apply();
+ anatomy(DATA.find(r => r.slug === '/sizes/1000-kva-transformer/price/') || DATA[0]);
+})();
+}
+</script>
+</body>
+</html>
