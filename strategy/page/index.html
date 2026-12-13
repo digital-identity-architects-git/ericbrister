@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revenue-weighted topical map</title>
+<meta name="claude:search" content="A 500-page content strategy for a New York foundation and structural contractor, built on semantic SEO topical mapping and scored by revenue weight. Shows the topical graph of service hubs, the scoring formula, four publishing waves, an outline for each page type, and a searchable, filterable table of every planned page title. Resembles an SEO content plan, topical map or editorial calendar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e4eaeb);--mute:light-dark(#5b6168,#93a1a5);
+--teal:light-dark(#0b5d63,#5fb8bf);--tint:light-dark(#e6f0f0,#13262a);--rule:light-dark(#d9dcdf,#25343a);--soft:light-dark(#f4f5f6,#111c1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px)}
+h2{font-size:clamp(26px,3vw,36px)}
+h3{font-size:21px}
+p{margin:0}
+a{color:var(--teal)}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.rule{border-top:1px solid var(--rule)}
+.lede{font-size:18px;max-width:68ch;margin-top:16px}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+nav.scroll{display:flex;gap:22px;overflow-x:auto;padding-block:14px;border-bottom:1px solid var(--rule);font-size:15px;white-space:nowrap}
+nav.scroll a{color:var(--ink);text-decoration:none}
+nav.scroll a:hover{color:var(--teal)}
+
+/* first screen: graph + figures */
+.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:40px;margin-top:28px;align-items:start}
+@media(max-width:860px){.top{grid-template-columns:1fr}}
+#graph{width:100%;height:auto;display:block}
+#graph text{font:13px Inter,sans-serif;fill:var(--ink)}
+#graph .hub{cursor:pointer}
+#graph .hub:focus-visible circle{stroke:var(--ink);stroke-width:2}
+.figs{border-top:2px solid var(--ink)}
+.figs div{padding:14px 0;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.figs b{font:400 34px/1 "Libre Caslon Text",serif}
+.figs span{color:var(--mute);font-size:14px;text-align:right}
+.cap{font-size:14px;color:var(--mute);margin-top:10px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:28px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.steps div{border-top:2px solid var(--teal);padding-top:14px}
+.steps p{margin-top:8px;font-size:15.5px}
+
+/* formula */
+.formula{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:28px}
+@media(max-width:860px){.formula{grid-template-columns:1fr}}
+.eq{font:400 clamp(20px,2.4vw,28px)/1.3 "Libre Caslon Text",serif;padding:18px 0;border-block:1px solid var(--rule)}
+.bars{display:grid;gap:7px;margin-top:14px}
+.bar{display:grid;grid-template-columns:11em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14.5px}
+.bar i{display:block;height:12px;background:var(--teal)}
+.bar.dim i{background:var(--mute);opacity:.45}
+.bar em{font-style:normal;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+
+/* waves */
+.waves{display:grid;gap:18px;margin-top:24px}
+.wave{display:grid;grid-template-columns:9em minmax(0,1fr) 12em;gap:18px;align-items:center}
+@media(max-width:700px){.wave{grid-template-columns:1fr}}
+.wave .track{height:28px;background:var(--soft);position:relative}
+.wave .track i{position:absolute;inset:0 auto 0 0;background:var(--teal)}
+.wave .track span{position:absolute;left:10px;top:4px;font-size:13.5px;color:#fff;font-weight:600}
+.wave h3{font-size:19px}
+
+/* anatomy */
+.anat{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;margin-top:24px}
+@media(max-width:860px){.anat{grid-template-columns:1fr}}
+.outline{border-left:2px solid var(--teal);padding-left:18px;display:grid;gap:8px}
+.outline .h1{font:400 23px/1.2 "Libre Caslon Text",serif}
+.outline .ans{background:var(--tint);padding:10px 12px;font-size:15px}
+.outline .h2{font-size:15.5px}
+.outline .h2::before{content:"H2  ";color:var(--mute);font-size:12.5px;white-space:pre}
+.kv{display:grid;grid-template-columns:8em minmax(0,1fr);gap:6px 14px;font-size:15px;margin-top:14px}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0}
+.links a{display:block;overflow-wrap:anywhere;font-size:14.5px}
+
+/* explorer */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:end}
+.controls label{display:grid;gap:4px;font-size:13.5px;color:var(--mute)}
+input,select,button{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;min-height:44px;padding:8px 12px}
+input:focus-visible,select:focus-visible,button:focus-visible,tr:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+#q{width:min(320px,100%)}
+button{cursor:pointer;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.ghost{background:var(--bg);color:var(--ink);border-color:var(--rule)}
+.tablewrap{overflow-x:auto;margin-top:16px;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:13.5px;color:var(--mute)}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr.sel{background:var(--tint)}
+td.n{font-variant-numeric:tabular-nums;color:var(--mute)}
+.sc{display:flex;gap:8px;align-items:center;min-width:110px}
+.sc i{display:block;height:8px;background:var(--teal)}
+.pager{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+details{margin-top:18px;border-top:1px solid var(--rule);padding-top:14px}
+summary{cursor:pointer;font-weight:600}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band" style="padding-bottom:0">
+ <div class="in">
+  <h1>Publish the 200 pages closest to a signed contract first</h1>
+  <p class="lede">A 500-page topical map for a New York foundation &amp; structural contractor. Every title sits in the knowledge graph as one entity&ndash;attribute pair, and is scored by how much revenue it can lead to. The plan publishes in four waves over about six months: hubs and money pages first, education last.</p>
+  <nav class="scroll" aria-label="Sections">
+   <a href="#how">How it works</a><a href="#score">Revenue score</a><a href="#waves">Waves</a><a href="#page">Page anatomy</a><a href="#titles">All 500 titles</a><a href="#assume">Assumptions</a>
+  </nav>
+  <div class="top">
+   <div>
+    <svg id="graph" role="img" aria-label="Topical graph: the central entity in the middle, thirteen service hubs around it sized by revenue weight, and every planned page as a dot around its hub"></svg>
+    <p class="cap">The central entity is in the middle. The 13 service hubs are sized by total revenue score, and each dot is one planned page: teal for the core section, grey for the outer section. Select a hub to filter the title list.</p>
+   </div>
+   <div class="figs" id="figs">
+    <div><b id="f-total">500</b><span>planned pages</span></div>
+    <div><b id="f-core">338 / 162</b><span>core / outer section</span></div>
+    <div><b id="f-w12">56%</b><span>of revenue weight in waves 1&ndash;2 (200 pages)</span></div>
+    <div><b id="f-loc">141</b><span>service &times; location pages, each with a local angle</span></div>
+    <div><b>26 wks</b><span>to publish all four waves at about 20 pages a week</span></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="how">
+ <div class="in">
+  <h2>Four layers turn a business into a graph Google can read</h2>
+  <div class="steps">
+   <div><h3>Source context</h3><p>What the site is and how it earns money: a licensed NY contractor paid for foundation, pile and waterfront jobs. This decides which attributes are worth a page and keeps every page in one voice.</p></div>
+   <div><h3>Central entity &amp; hubs</h3><p>&ldquo;Foundation &amp; structural work in New York&rdquo; is the central entity. Each service is a hub: one page that owns the entity and links down to every attribute page beneath it.</p></div>
+   <div><h3>Attribute pages</h3><p>One page per entity&ndash;attribute pair: cost, method, symptoms, permits, comparisons, locations. The core section covers what is sold; the outer section covers the knowledge around it and builds topical authority.</p></div>
+   <div><h3>Bridges &amp; waves</h3><p>Every page links up to its hub and across to its cost guide or a core page. Outer pages pass relevance into money pages. Waves set the order: revenue first, coverage second.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band rule" id="score">
+ <div class="in">
+  <h2>The revenue score ranks every title from 0 to 100</h2>
+  <div class="formula">
+   <div>
+    <p class="eq">Score = 100 &times; (ticket tier &divide; 5) &times; intent weight &times; geo weight</p>
+    <p style="margin-top:14px">Ticket tier is the typical job value of the service, from 1 (crack injection) to 5 (piles, underpinning, bulkheads). Intent weight is how close the reader is to calling. Geo weight is 1.0 for NYC and Long Island, 0.8 for Westchester and 0.9 for pages with no location.</p>
+    <p class="note">Example: Underpinning Cost in Brooklyn = 100 &times; 5/5 &times; 0.90 &times; 1.0 = 90.</p>
+   </div>
+   <div>
+    <h3>Intent weight by page type</h3>
+    <div class="bars" id="intent"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band rule" id="waves">
+ <div class="in">
+  <h2>Waves 1 and 2 hold 200 pages and over half the revenue weight</h2>
+  <p class="lede">Wave 1 is the minimum viable topical map: all 13 hubs plus each service&rsquo;s top three attribute pages, so every location page that follows has a cluster to sit in. After that, pages are released strictly by score.</p>
+  <div class="waves" id="wavelist"></div>
+ </div>
+</section>
+
+<section class="band rule" id="page">
+ <div class="in">
+  <h2>Each title becomes copy that states its facts plainly</h2>
+  <p class="lede">Pick any row in the title list to see it here: where it sits in the graph, why it scored what it did, and the outline its copy follows. The first sentence under the H1 states entity, attribute and value, so Google can lift it as an answer.</p>
+  <div class="anat">
+   <div>
+    <div class="outline" id="outline"></div>
+   </div>
+   <div>
+    <h3 id="a-title"></h3>
+    <dl class="kv" id="a-kv"></dl>
+    <h3 style="margin-top:22px;font-size:18px">Score breakdown</h3>
+    <div class="bars" id="a-bars"></div>
+    <h3 style="margin-top:22px;font-size:18px">Internal links</h3>
+    <div class="links" id="a-links"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band rule" id="titles">
+ <div class="in">
+  <h2>All 500 titles, in publishing order</h2>
+  <p id="status" class="mute small" style="margin-top:10px">Loading the topical map&hellip;</p>
+  <div class="controls">
+   <label for="q">Search<input id="q" type="search" placeholder="e.g. bulkhead, Brooklyn, cost"></label>
+   <label for="fs">Service<select id="fs"><option value="">All services</option></select></label>
+   <label for="ft">Page type<select id="ft"><option value="">All types</option></select></label>
+   <label for="fw">Wave<select id="fw"><option value="">All waves</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+   <label for="fo">Order<select id="fo"><option value="id">Publishing order</option><option value="score">Highest score</option><option value="title">Title A&ndash;Z</option></select></label>
+   <button id="copy" type="button" class="ghost">Copy as CSV</button>
+  </div>
+  <div class="tablewrap">
+   <table class="stack">
+    <thead><tr><th>#</th><th>Title</th><th>Page type</th><th>Service</th><th>Score</th><th>Wave</th></tr></thead>
+    <tbody id="rows"></tbody>
+   </table>
+  </div>
+  <div class="pager"><button id="prev" type="button" class="ghost">Previous</button><span id="pinfo" class="mute small"></span><button id="next" type="button" class="ghost">Next</button></div>
+ </div>
+</section>
+
+<section class="band rule" id="assume">
+ <div class="in">
+  <h2>Replace these assumptions with the client&rsquo;s own numbers</h2>
+  <p class="lede">The business is an example built on the foundation and waterfront niche. Ticket values are typical ranges, not quotes. No search volumes are included: check each primary query in SEMrush or Search Console before writing, and drop titles with no demand and no strategic link value.</p>
+  <div class="tablewrap">
+   <table class="stack"><thead><tr><th>Service</th><th>Ticket tier</th><th>Typical job value</th><th>Pages</th></tr></thead><tbody id="svc"></tbody></table>
+  </div>
+  <p class="note">Rules that keep the map clean: publish a case study only for a real project with real numbers; give every location page its local angle (soil, water table, permits, building stock) or don&rsquo;t publish it; one page per entity&ndash;attribute pair, so no two titles compete for the same query.</p>
+ </div>
+</section>
+
+<footer class="band rule"><div class="in">Generated by strategy/build_topical_map.py. Change the inputs and rerun it to rebuild the map.</div></footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const INTENT = [["Service hub",1],["Service × location",1],["Cost guide",.9],["Comparison",.8],["Property type",.8],["Problem & symptom",.7],["Case study",.65],["Buyer guide",.6],["Process",.55],["Permits & code",.55],["Soil & site",.45],["Engineering basics",.35],["Seasonal",.35]];
+const CORE = new Set(["Service hub","Service × location","Cost guide","Comparison","Property type","Problem & symptom","Case study"]);
+const SVC = [["Helical piles",5,"$25k–$150k"],["Micropiles",5,"$40k–$250k"],["Driven piles",5,"$75k–$500k"],["Underpinning",5,"$30k–$200k"],["Seawalls & bulkheads",5,"$40k–$300k"],["Shoring & excavation support",4,"$20k–$150k"],["Foundation repair",4,"$8k–$60k"],["Retaining walls",3,"$10k–$80k"],["Basement waterproofing",3,"$5k–$30k"],["Geotechnical soil testing",3,"$3k–$25k, leads to pile work"],["Pile load testing",3,"$10k–$60k"],["Foundation crack repair",2,"$800–$8k"],["Slab lifting & leveling",2,"$1.5k–$12k"]];
+const WAVES = [[1,"Weeks 1–4","Hubs, top attribute pages, best location pages"],[2,"Weeks 5–10","Remaining money pages, comparisons, cost by area"],[3,"Weeks 11–18","Symptoms, buyer guides, permits, town pages"],[4,"Weeks 19–26","Engineering, soil and seasonal: the outer section"]];
+
+// Copy outline per page type: [answer-first pattern, H2s]
+const OUT = {
+ "Service hub":["{S} for homes and buildings across New York: what it is, when it is needed, what it costs and how long it takes.",["What {s} is and when it is used","Methods we install and how we choose","Cost range and what drives it","Process and timeline","Permits, engineering and inspections","Areas we serve (links to every location page)","Questions owners ask"]],
+ "Service × location":["{S} in {L} must account for local conditions: {A}.",["Site conditions in {L} and how they change the design","Typical {s} projects in {L}","Permits and approvals in {L}","Cost of {s} in {L}","Neighborhoods and towns served","Talk to a {s} specialist"]],
+ "Cost guide":["{S} in New York typically costs [range], depending on [two biggest cost drivers].",["Price per unit and per project","What drives the cost up or down","Three example budgets","Costs owners forget: engineering, permits, testing","How to get an accurate quote"]],
+ "Comparison":["Choose [option A] when [condition]; choose [option B] when [condition].",["How each method works","Side by side: capacity, cost, speed, access, lifespan","When the first option wins","When the second option wins","Cost difference on a typical project"]],
+ "Problem & symptom":["[Symptom] usually means [most common cause]; it is serious when [threshold].",["What causes it","How to tell if it is serious","What to do this week","Repair options and costs","When to call a contractor or engineer"]],
+ "Property type":["[Property type] foundations need [specific approach] because [defining condition].",["What makes this property type different","Common problems","Methods that fit","Approvals and access","Cost range"]],
+ "Case study":["We [solved problem] at [real site] using [method]; [measured result].",["The problem","Site and soil conditions","Why this method","Installation","Results, with real numbers and photos"]],
+ "Buyer guide":["[Direct answer to the decision in one sentence].",["The short answer","What to check, step by step","Questions to ask","Red flags","Next step"]],
+ "Process":["[Process] takes [duration] and follows [n] steps.",["Step-by-step","How long each step takes","What the owner needs to do","What can delay it"]],
+ "Permits & code":["[Authority] requires [document or approval] when [trigger].",["Who requires what","Documents and drawings","Timeline and fees","What happens without approval","Official sources"]],
+ "Soil & site":["[Condition] means [effect on foundations] in [area].",["What it is","Where it occurs","How it changes foundation design","What to test before building"]],
+ "Engineering basics":["[Term] is [one-sentence definition].",["How it works","Why it matters for your project","Common mistakes","Related methods"]],
+ "Seasonal":["[Timing answer] because [seasonal reason].",["What changes this season","Checklist","When to call"]]
+};
+
+let DATA = [], view = [], page = 0, sel = null, hubFilter = "";
+const PER = 50;
+
+// intent bars
+$('#intent').innerHTML = INTENT.map(([n,w]) => `<div class="bar${CORE.has(n)?'':' dim'}"><span>${esc(n)}</span><i style="width:${w*100}%"></i><em>${w.toFixed(2)}</em></div>`).join('') + '<p class="note">Teal: core section. Grey: outer section.</p>';
+
+function svcRows(){
+ $('#svc').innerHTML = SVC.map(([n,t,v]) => `<tr><td>${esc(n)}</td><td>${t}</td><td>${esc(v)}</td><td>${DATA.filter(r=>r.service===n).length||''}</td></tr>`).join('');
+}
+
+function drawGraph(){
+ const svg = $('#graph'); const W = svg.clientWidth || 700; const H = Math.min(W, 640);
+ svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
+ const cx = W/2, cy = H/2, R = Math.min(W,H)*0.27;
+ const tot = {}; DATA.forEach(r => tot[r.service] = (tot[r.service]||0) + r.score);
+ const max = Math.max(...Object.values(tot));
+ const css = getComputedStyle(document.documentElement);
+ let s = '';
+ const hubs = SVC.map(([n],i) => { const a = -Math.PI/2 + i*2*Math.PI/SVC.length; return {n, a, x: cx+R*Math.cos(a), y: cy+R*Math.sin(a), r: 8 + 16*Math.sqrt((tot[n]||0)/max)}; });
+ hubs.forEach(h => { s += `<line x1="${cx}" y1="${cy}" x2="${h.x}" y2="${h.y}" stroke="var(--rule)" stroke-width="1.5"/>`; });
+ hubs.forEach(h => {
+  const pages = DATA.filter(r => r.service === h.n);
+  pages.forEach((p,j) => {
+   const ring = h.r + 10 + (j % 3) * 7, ang = h.a + (j/pages.length - .5) * 1.9;
+   const px = h.x + ring*Math.cos(ang), py = h.y + ring*Math.sin(ang);
+   s += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2" fill="${p.section==='Core'?'var(--teal)':'var(--mute)'}" opacity="${p.section==='Core'?.85:.5}"/>`;
+  });
+ });
+ hubs.forEach(h => {
+  const on = hubFilter === h.n;
+  const lx = cx + (R + h.r + 40) * Math.cos(h.a), ly = cy + (R + h.r + 40) * Math.sin(h.a);
+  const anchor = Math.abs(Math.cos(h.a)) < .3 ? 'middle' : Math.cos(h.a) > 0 ? 'start' : 'end';
+  const short = W < 560 ? h.n.split(' ')[0].replace(/s$/,'') : W < 900 ? h.n.replace(' & excavation support','').replace('Geotechnical soil testing','Soil testing').replace('Foundation crack repair','Crack repair') : h.n;
+  s += `<g class="hub" tabindex="0" role="button" aria-label="Filter titles by ${esc(h.n)}" data-n="${esc(h.n)}"><circle cx="${h.x}" cy="${h.y}" r="${h.r}" fill="${on?'var(--ink)':'var(--teal)'}"/><text x="${lx}" y="${ly+4}" text-anchor="${anchor}" font-weight="${on?600:400}">${esc(short)}</text></g>`;
+ });
+ s += `<circle cx="${cx}" cy="${cy}" r="${Math.max(36,R*0.32)}" fill="var(--ink)"/><text x="${cx}" y="${cy-4}" text-anchor="middle" fill="var(--bg)" style="fill:var(--bg);font-size:13px">Foundation &amp;</text><text x="${cx}" y="${cy+13}" text-anchor="middle" style="fill:var(--bg);font-size:13px">structural, NY</text>`;
+ svg.innerHTML = s;
+}
+
+function figs(){
+ const tot = DATA.reduce((a,r)=>a+r.score,0);
+ const w12 = DATA.filter(r=>r.wave<=2).reduce((a,r)=>a+r.score,0);
+ $('#f-total').textContent = DATA.length;
+ $('#f-core').textContent = `${DATA.filter(r=>r.section==='Core').length} / ${DATA.filter(r=>r.section==='Outer').length}`;
+ $('#f-w12').textContent = Math.round(100*w12/tot) + '%';
+ $('#f-loc').textContent = DATA.filter(r=>r.page_type==='Service × location').length;
+ $('#wavelist').innerHTML = WAVES.map(([w,when,what]) => {
+  const rows = DATA.filter(r=>r.wave===w), sc = rows.reduce((a,r)=>a+r.score,0), pct = Math.round(100*sc/tot);
+  return `<div class="wave"><div><h3>Wave ${w}</h3><span class="mute small">${esc(when)}</span></div><div class="track" aria-label="${pct}% of revenue weight"><i style="width:${pct*1.6}%"></i><span>${pct}% of revenue weight</span></div><div class="small"><b>${rows.length} pages.</b> ${esc(what)}</div></div>`;
+ }).join('');
+}
+
+function fill(t, r){
+ const s = r.service.toLowerCase();
+ return t.replaceAll('{S}', r.service).replaceAll('{s}', s).replaceAll('{L}', r.location || 'the area').replaceAll('{A}', (r.local_angle||'').toLowerCase());
+}
+
+function anatomy(r){
+ sel = r;
+ const [ans, h2] = OUT[r.page_type] || OUT["Engineering basics"];
+ $('#outline').innerHTML = `<div class="h1">${esc(r.title)}</div><div class="ans">${esc(fill(ans,r))}</div>` + h2.map(h => `<div class="h2">${esc(fill(h,r))}</div>`).join('') + `<div class="note">Slug ${esc(r.slug)} &middot; primary query &ldquo;${esc(r.primary_query)}&rdquo;</div>`;
+ $('#a-title').textContent = `Row ${r.id}: score ${r.score}`;
+ $('#a-kv').innerHTML = [["Service hub", r.service],["Page type", r.page_type],["Section", r.section],["Attribute", r.attribute],["Intent", `${r.intent}, ${r.funnel.toLowerCase()} stage`],["Location", r.location || "None"],["Wave", r.wave]].map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+ $('#a-bars').innerHTML = [["Ticket tier", r.ticket/5, `${r.ticket}/5`],["Intent", r.intent_w, r.intent_w.toFixed(2)],["Geo", r.geo_w, r.geo_w.toFixed(1)],["Score", r.score/100, r.score]].map(([n,w,l]) => `<div class="bar"><span>${esc(n)}</span><i style="width:${w*100}%"></i><em>${esc(l)}</em></div>`).join('');
+ const bySlug = Object.fromEntries(DATA.map(d=>[d.slug,d]));
+ const links = [r.parent === '/' ? ['Up to', 'Homepage'] : ['Up to', bySlug[r.parent]?.title || r.parent], ...String(r.links_to||'').split(' ').filter(Boolean).filter(x=>x!==r.parent).map(x=>['Across to', bySlug[x]?.title || x])];
+ $('#a-links').innerHTML = links.map(([k,t]) => `<a href="#titles" data-t="${esc(t)}"><span class="mute">${esc(k)}:</span> ${esc(t)}</a>`).join('') + `<p class="note">Every page also gets a breadcrumb back to its hub; town pages sit under their county page. Outer pages link to a core page so their relevance flows to money pages.</p>`;
+ document.querySelectorAll('#rows tr').forEach(tr => tr.classList.toggle('sel', +tr.dataset.id === r.id));
+}
+
+function apply(){
+ const q = $('#q').value.trim().toLowerCase(), fs = $('#fs').value, ft = $('#ft').value, fw = $('#fw').value, fo = $('#fo').value;
+ hubFilter = fs;
+ view = DATA.filter(r => (!fs || r.service===fs) && (!ft || r.page_type===ft) && (!fw || r.wave===+fw) && (!q || (r.title+' '+r.primary_query+' '+r.location).toLowerCase().includes(q)));
+ if (fo==='score') view.sort((a,b)=>b.score-a.score || a.id-b.id); else if (fo==='title') view.sort((a,b)=>a.title.localeCompare(b.title)); else view.sort((a,b)=>a.id-b.id);
+ page = 0; render(); drawGraph();
+ try { localStorage.setItem('tm-filters', JSON.stringify({q:$('#q').value,fs,ft,fw,fo})); } catch(e) {}
+}
+
+function render(){
+ const pages = Math.max(1, Math.ceil(view.length/PER)); page = Math.min(page, pages-1);
+ const slice = view.slice(page*PER, page*PER+PER);
+ $('#rows').innerHTML = slice.map(r => `<tr tabindex="0" data-id="${r.id}"${sel&&sel.id===r.id?' class="sel"':''}><td class="n">${r.id}</td><td>${esc(r.title)}</td><td>${esc(r.page_type)}</td><td>${esc(r.service)}</td><td><span class="sc"><i style="width:${r.score*0.7}px"></i>${r.score}</span></td><td>${r.wave}</td></tr>`).join('') || '<tr><td colspan="6">No titles match. Clear a filter or the search.</td></tr>';
+ $('#pinfo').textContent = `${view.length ? page*PER+1 : 0}–${Math.min(view.length,(page+1)*PER)} of ${view.length} titles`;
+ $('#prev').disabled = page===0; $('#next').disabled = page>=pages-1;
+}
+
+$('#rows').addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (!tr) return; anatomy(DATA.find(r=>r.id===+tr.dataset.id)); $('#page').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); });
+$('#rows').addEventListener('keydown', e => { if (e.key==='Enter') e.target.click(); });
+$('#a-links').addEventListener('click', e => { const a = e.target.closest('a[data-t]'); if (!a) return; $('#q').value = a.dataset.t; $('#fs').value=''; $('#ft').value=''; $('#fw').value=''; apply(); });
+['#q','#fs','#ft','#fw','#fo'].forEach(id => $(id).addEventListener('input', apply));
+$('#prev').addEventListener('click', () => { page--; render(); });
+$('#next').addEventListener('click', () => { page++; render(); });
+$('#graph').addEventListener('click', e => { const g = e.target.closest('.hub'); if (!g) return; $('#fs').value = $('#fs').value===g.dataset.n ? '' : g.dataset.n; apply(); });
+$('#graph').addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); e.target.closest('.hub')?.dispatchEvent(new MouseEvent('click',{bubbles:true})); } });
+$('#copy').addEventListener('click', async () => {
+ const cols = ["id","title","slug","service","page_type","section","intent","funnel","attribute","primary_query","location","local_angle","ticket","intent_w","geo_w","score","priority","wave","parent","links_to"];
+ const csv = [cols.join(',')].concat(view.map(r => cols.map(c => `"${String(r[c]??'').replaceAll('"','""')}"`).join(','))).join('\n');
+ try { await navigator.clipboard.writeText(csv); $('#copy').textContent = `Copied ${view.length} rows`; } catch(e) { $('#copy').textContent = 'Copy blocked by the browser'; }
+ setTimeout(() => $('#copy').textContent = 'Copy as CSV', 2500);
+});
+
+const graphObs = new ResizeObserver(() => { if (DATA.length) drawGraph(); }); graphObs.observe($('#graph'));
+
+(async () => {
+ try {
+  const res = await fetch('topical-map.json');
+  const reader = res.body.getReader(); let got = 0, chunks = [];
+  for (;;) { const {done, value} = await reader.read(); if (done) break; chunks.push(value); got += value.length; $('#status').textContent = `Loading the topical map… ${Math.round(got/1024)} KB`; }
+  DATA = JSON.parse(new TextDecoder().decode(new Blob(chunks).size ? await new Blob(chunks).arrayBuffer() : new ArrayBuffer(0)));
+ } catch (e) { $('#status').textContent = 'The title list could not load. Reload the page to try again.'; return; }
+ $('#status').textContent = 'Select a row to see its outline, score and links above.';
+ [...new Set(DATA.map(r=>r.service))].forEach(s => $('#fs').insertAdjacentHTML('beforeend', `<option>${esc(s)}</option>`));
+ INTENT.map(i=>i[0]).forEach(t => $('#ft').insertAdjacentHTML('beforeend', `<option>${esc(t)}</option>`));
+ try { const f = JSON.parse(localStorage.getItem('tm-filters')||'null'); if (f) { $('#q').value=f.q||''; $('#fs').value=f.fs||''; $('#ft').value=f.ft||''; $('#fw').value=f.fw||''; $('#fo').value=f.fo||'id'; } } catch(e) {}
+ svcRows(); figs(); apply();
+ anatomy(DATA.find(r => r.title === 'Underpinning Cost in Brooklyn') || DATA[0]);
+})();
+}
+</script>
+</body>
+</html>
