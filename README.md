@@ -7,11 +7,13 @@ via GitHub Actions.
 
 ```
 public/                 ← the website (this is what gets deployed)
-  index.html
+  index.html            ← dark homepage (work, method, brief, samples, research, contact)
+  resume/index.html     ← résumé page
+  portfolio.html, contact.html  ← redirects to the homepage sections
   favicon.svg
   assets/
-    css/styles.css
-    js/main.js
+    css/site.css        ← all styles; palette in :root
+    js/site.js          ← particle network, menu, scroll reveal
 .github/workflows/
   deploy.yml            ← FTP deploy pipeline
 ```
@@ -73,6 +75,5 @@ cd public && python3 -m http.server 8000
 
 ## Editing content
 
-All copy lives in `public/index.html`. Colors and styling live in
-`public/assets/css/styles.css` under the `:root` palette (blues, silvers,
-white) at the top of the file.
+Copy lives in `public/index.html` and `public/resume/index.html`. Colors and
+styling live in `public/assets/css/site.css` under the `:root` palette.
