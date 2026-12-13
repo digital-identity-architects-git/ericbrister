@@ -1,0 +1,183 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://ericbrister.com/#website",
+      "url": "https://ericbrister.com/",
+      "name": "Eric Brister",
+      "alternateName": "FILL_IN: a short alternate site name, e.g. 'Eric Brister SEO'",
+      "description": "FILL_IN: one sentence describing the site",
+      "inLanguage": "en-US",
+      "publisher": { "@id": "https://ericbrister.com/#person" }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://ericbrister.com/#webpage",
+      "url": "https://ericbrister.com/",
+      "name": "Eric Brister | SEO Copywriter for Home & Trade Service Companies",
+      "isPartOf": { "@id": "https://ericbrister.com/#website" },
+      "mainEntity": { "@id": "https://ericbrister.com/#person" },
+      "primaryImageOfPage": { "@id": "https://ericbrister.com/#headshot" },
+      "dateCreated": "FILL_IN: date the site launched, YYYY-MM-DD",
+      "dateModified": "FILL_IN: date of last meaningful update, YYYY-MM-DD",
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://ericbrister.com/#person",
+      "name": "Eric Brister",
+      "givenName": "Eric",
+      "familyName": "Brister",
+      "alternateName": "FILL_IN: other names you publish under (or delete this line)",
+      "url": "https://ericbrister.com/",
+      "mainEntityOfPage": { "@id": "https://ericbrister.com/#webpage" },
+      "description": "FILL_IN: 1-2 sentence bio, matching the one on your site and LinkedIn",
+      "disambiguatingDescription": "FILL_IN: what sets you apart from other people named Eric Brister, e.g. 'Austin-based SEO copywriter for home-service and trade companies'",
+      "image": {
+        "@type": "ImageObject",
+        "@id": "https://ericbrister.com/#headshot",
+        "url": "FILL_IN: full URL of your headshot in the WordPress Media Library",
+        "width": "FILL_IN: pixel width, e.g. 800",
+        "height": "FILL_IN: pixel height, e.g. 800",
+        "caption": "Eric Brister"
+      },
+      "jobTitle": "SEO Copywriter and Content Strategist",
+      "hasOccupation": {
+        "@type": "Occupation",
+        "name": "SEO Copywriter and Content Strategist",
+        "occupationLocation": {
+          "@type": "City",
+          "name": "FILL_IN: your city, e.g. Austin, Texas"
+        },
+        "skills": [
+          "SEO copywriting",
+          "Local SEO",
+          "Semantic topic clusters",
+          "FILL_IN: add or remove skills"
+        ],
+        "yearsInOccupation": "FILL_IN: years of experience, e.g. 8 (or delete this line)"
+      },
+      "worksFor": { "@id": "https://digital-identity-architects.com/#organization" },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Colorado State University Global",
+        "url": "https://csuglobal.edu/",
+        "sameAs": "FILL_IN: the school's Wikipedia URL (or delete this line)"
+      },
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "FILL_IN: degree or certification name, e.g. 'B.S. in Marketing'",
+          "credentialCategory": "FILL_IN: 'degree' or 'certification'",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "FILL_IN: issuing school or body"
+          },
+          "dateCreated": "FILL_IN: year earned, YYYY"
+        }
+      ],
+      "award": [
+        "FILL_IN: any awards or recognitions (or delete this property)"
+      ],
+      "knowsAbout": [
+        {
+          "@type": "Thing",
+          "name": "Search engine optimization",
+          "sameAs": "https://en.wikipedia.org/wiki/Search_engine_optimization"
+        },
+        {
+          "@type": "Thing",
+          "name": "Local SEO",
+          "sameAs": "https://en.wikipedia.org/wiki/Local_search_engine_optimisation"
+        },
+        {
+          "@type": "Thing",
+          "name": "Copywriting",
+          "sameAs": "https://en.wikipedia.org/wiki/Copywriting"
+        },
+        {
+          "@type": "Thing",
+          "name": "Content strategy",
+          "sameAs": "https://en.wikipedia.org/wiki/Content_strategy"
+        },
+        "Answer engine optimization",
+        "Semantic topic clusters",
+        "Entity SEO",
+        "FILL_IN: add or remove topics"
+      ],
+      "knowsLanguage": ["en"],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "FILL_IN: city, e.g. Austin",
+        "addressRegion": "FILL_IN: state, e.g. TX",
+        "addressCountry": "US"
+      },
+      "telephone": "+15126799023",
+      "email": "mailto:FILL_IN: the public email you want listed (the live site currently shows content-team@digital-identity-architects.com)",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "telephone": "+15126799023",
+        "email": "FILL_IN: same public email as above",
+        "url": "FILL_IN: URL of your contact page",
+        "availableLanguage": "English",
+        "areaServed": "US"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/eric-brister/",
+        "FILL_IN: X / Twitter profile URL",
+        "FILL_IN: Medium, Substack or other writing profile URL",
+        "FILL_IN: Muck Rack, Contently, Clutch or other portfolio profile URL",
+        "FILL_IN: YouTube or podcast URL",
+        "FILL_IN: Wikidata item URL, if one exists for you"
+      ],
+      "makesOffer": [
+        { "@type": "Offer", "itemOffered": { "@id": "https://ericbrister.com/#service-seo-copywriting" } },
+        { "@type": "Offer", "itemOffered": { "@id": "https://ericbrister.com/#service-content-strategy" } }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://digital-identity-architects.com/#organization",
+      "name": "Digital Identity Architects",
+      "url": "https://digital-identity-architects.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "FILL_IN: full URL of the company logo (square, 112px or larger)"
+      },
+      "description": "FILL_IN: one sentence on what the company does",
+      "founder": { "@id": "https://ericbrister.com/#person" },
+      "foundingDate": "FILL_IN: YYYY (or delete this line)",
+      "employee": { "@id": "https://ericbrister.com/#person" },
+      "sameAs": [
+        "FILL_IN: company LinkedIn page URL",
+        "FILL_IN: Google Business Profile URL (or delete this line)"
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ericbrister.com/#service-seo-copywriting",
+      "name": "SEO Copywriting for Home & Trade Service Companies",
+      "serviceType": "SEO copywriting",
+      "description": "FILL_IN: 1-2 sentences, e.g. service pages and location pages written to rank and convert",
+      "provider": { "@id": "https://ericbrister.com/#person" },
+      "areaServed": { "@type": "Country", "name": "United States" },
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "FILL_IN: e.g. 'Home-service and trade contractors: HVAC, roofing, plumbing, remodeling'"
+      },
+      "url": "FILL_IN: URL of the page describing this service (or delete this line)"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ericbrister.com/#service-content-strategy",
+      "name": "FILL_IN: second service name, e.g. 'Semantic Content Strategy & Topic Clusters'",
+      "serviceType": "Content strategy",
+      "description": "FILL_IN: 1-2 sentences",
+      "provider": { "@id": "https://ericbrister.com/#person" },
+      "areaServed": { "@type": "Country", "name": "United States" },
+      "url": "FILL_IN: URL of the page describing this service (or delete this line)"
+    }
+  ]
+}
